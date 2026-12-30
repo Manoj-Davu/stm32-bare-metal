@@ -51,8 +51,8 @@ GPIO_Config pm1 =
 .pin=0,
 .Mode=GPIO_ANALOG,
 .pull=NOPULL,
-.speed=HIGHSPEED,
-.otype=PUSHPULL,
+.speed=//HIGHSPEED,
+.otype=//PUSHPULL,
 .af=0
 };
 

@@ -23,8 +23,13 @@ SECTIONS
     .data :
     {
         . = ALIGN(4);
+        _sdata = .;
         *(.data*)
+        . = ALIGN(4);
+        _edata = .;
     } > RAM AT > FLASH
+
+    _sidata = LOADADDR(.data);
 
     .bss :
     {

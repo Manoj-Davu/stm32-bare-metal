@@ -1,0 +1,37 @@
+#include "adc.h"
+#include<stddef.h>
+
+int ADC_Init()
+{
+
+
+}
+
+
+static uint32_t ADC_Configchannel()
+{
+
+
+}
+
+static ADC_StartConversion()
+{
+
+
+}
+
+static int ADC_GetValue()
+{
+
+}
+
+int ADC_Read()
+{
+
+}
+
+int ADC_DeInit()
+{
+
+
+}

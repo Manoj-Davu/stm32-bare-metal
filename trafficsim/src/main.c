@@ -1,29 +1,30 @@
-#define RCC (*(volatile unsigned int *)0x40023830)
-#define MODE (*(volatile unsigned int*)0x40020000)
-#define OUT (*(volatile unsigned int*)0x40020014 )
-
-
-void delay(void)
+#include "gpio.h"
+#include "delay.h"
+GPIO_Config Led=
 {
-for(volatile unsigned int i=0;i<10000000;i++)
-{}
-}
+
+    .pin   = 13,
+    .Mode  = GPIO_OUTPUT,
+    .pull  = NOPULL,
+    .speed = HIGHSPEED,
+    .otype = PUSHPULL,
+    .af    = 0
+};
+
 
 int main(void)
 {
 
-RCC|=(1<<0);
-MODE&=~(3<<(5*2));
-MODE|=(1<<(5*2));
-MODE&=~(3<<(4*2));
-MODE|=(1<<(4*2));
+if(!GPIO_Init(GPIOC,&Led))
+    return 0;
+if (!Delay_Init())
+    return 0;
 
-while (1)
+while(1)
 {
-
-OUT^=(1<<4);
-delay();
-OUT^=(1<<5);
-delay();
+GPIO_Toggle (GPIOC,Led.pin);
+if(!Delay_us(5000000))
+    return 0;
 }
+return 1;
 }
